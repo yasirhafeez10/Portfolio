@@ -6,8 +6,7 @@ This repository contains the combined version of my portfolio: the Data Analyst 
 
 ## Live Site
 
-- Muse live link: https://muse.ai/s/yasir-hafeez-combined-portfolio-jw6xixaxz4tlxjv/HzzdMRwhTxM3kOcS_hWDJwSewIEWKVmiQfahuh-azuc
-- Vercel deployment: added from this repository (link will be updated here once the deployment is verified).
+- Live site (Vercel): https://portfolio-ten-dusky-79.vercel.app/
 
 ## About Me
 
@@ -27,6 +26,7 @@ This repository contains the combined version of my portfolio: the Data Analyst 
 - Experience and education timeline
 - "Building in Public" GitHub section
 - Validated contact form that opens the visitor's own email app — it does not pretend an email was sent
+- Certificates section with 15 real certificates and a Download CV button
 
 ## Selected Work
 
@@ -46,6 +46,7 @@ This is a static site with no build step and no dependencies.
 ## Files
 
 - `index.html` — the complete portfolio as a single self-contained page
+- assets/ — CV (PDF + image) and certificate images
 - `README.md` — this file
 - `.gitignore` — standard ignores for editor and OS files
 
