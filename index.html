@@ -15,7 +15,7 @@
   --bg:#070d18; --bg2:#0a1220; --surface:#0d1626; --surface2:#111c31; --surface3:#152238;
   --line:rgba(148,178,220,.14); --line-strong:rgba(148,178,220,.28);
   --text:#eef3fb; --muted:#a7b4c9; --muted2:#7e8ea8;
-  --blue:#2f7df6; --sky:#38bdf8; --cyan:#22d3ee; --teal:#2dd4bf; --green:#34d399; --amber:#fbbf24; --violet:#a78bfa;
+  --blue:#2f7df6; --sky:#38bdf8; --cyan:#22d3ee; --teal:#2dd4bf; --green:#34d399; --amber:#fbbf24; --red:#ef4444; --violet:#a78bfa;
   --accent-grad:linear-gradient(100deg,#2f7df6 0%,#38bdf8 45%,#2dd4bf 100%);
   --radius:18px; --nav-h:76px;
   --shadow:0 24px 60px -24px rgba(0,0,0,.65);
@@ -266,8 +266,8 @@ nav.main a.active::after{transform:scaleX(1)}
 
 /* ---------- experience ---------- */
 .timeline{position:relative;max-width:880px;margin:0 auto;display:grid;gap:16px}
-.t-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
-.t-item.teal .t-card{border-top-color:var(--teal)}
+.t-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.t-item.teal .t-card{border-top-color:var(--red)}
 .t-item.green .t-card{border-top-color:var(--green)}
 .t-date{display:inline-block;font-family:"Fira Code";font-size:.75rem;color:var(--sky);font-weight:600;background:rgba(56,189,248,.1);padding:4px 11px;border-radius:999px;margin-bottom:8px}
 .t-card h3{font-size:1.2rem;margin-bottom:2px}
@@ -506,6 +506,84 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
 .community-card h3 .org{display:block;color:var(--muted);font-family:"Manrope",sans-serif;font-weight:600;font-size:.95rem;margin-top:6px;line-height:1.45}
 @media (max-width:960px){.community-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.community-grid{grid-template-columns:1fr}}
+
+/* ===== Preview addition 3: Experience & Community cards — side accent + hover glow =====
+   Same treatment as the Connect cards: each card carries its own accent
+   colour as a solid bar down its left side, and hovering lights the whole
+   border in that colour with a soft glow and a small lift. */
+.t-item{--card-accent:var(--amber)}
+.t-item.teal{--card-accent:var(--red)}
+.t-item.green{--card-accent:var(--green)}
+.community-card{--card-accent:var(--sky)}
+.community-card:nth-child(2){--card-accent:var(--teal)}
+.community-card:nth-child(3){--card-accent:var(--green)}
+.community-card:nth-child(4){--card-accent:var(--amber)}
+.community-card:nth-child(5){--card-accent:var(--violet)}
+.t-card,.community-card{position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.t-card::before,.community-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--card-accent)}
+.t-card:hover,.community-card:hover{transform:translateY(-3px);border-color:var(--card-accent);box-shadow:0 0 0 1px var(--card-accent),0 18px 38px -14px color-mix(in srgb,var(--card-accent) 60%,transparent),0 0 26px -4px color-mix(in srgb,var(--card-accent) 42%,transparent)}
+.t-date{color:var(--card-accent);background:color-mix(in srgb,var(--card-accent) 12%,transparent)}
+
+/* ===== Preview addition 4: Hero stat icons — big badges with a soft glow =====
+   Each stat card's icon now sits large inside a coloured rounded badge,
+   tinted and glowing in that card's own accent colour, so the four
+   highlights stand out. Numbers and labels are unchanged. */
+.stats-row .stat{--stat-accent:var(--sky);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.stats-row .stat:nth-child(1){--stat-accent:#fbbf24}
+.stats-row .stat:nth-child(2){--stat-accent:#38bdf8}
+.stats-row .stat:nth-child(3){--stat-accent:#a78bfa}
+.stats-row .stat:nth-child(4){--stat-accent:#2dd4bf}
+.stat .ic{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;font-size:36px;line-height:1;margin:0 0 16px;background:color-mix(in srgb,var(--stat-accent) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--stat-accent) 50%,transparent);box-shadow:0 0 28px -4px color-mix(in srgb,var(--stat-accent) 60%,transparent),inset 0 0 20px color-mix(in srgb,var(--stat-accent) 22%,transparent);transition:transform .25s ease,box-shadow .25s ease}
+.stats-row .stat:hover{transform:translateY(-4px);border-color:var(--stat-accent);box-shadow:0 0 0 1px var(--stat-accent),0 20px 40px -16px color-mix(in srgb,var(--stat-accent) 55%,transparent),0 0 30px -4px color-mix(in srgb,var(--stat-accent) 45%,transparent)}
+.stats-row .stat:hover .ic{transform:scale(1.1);box-shadow:0 0 40px -2px color-mix(in srgb,var(--stat-accent) 75%,transparent),inset 0 0 22px color-mix(in srgb,var(--stat-accent) 30%,transparent)}
+/* ===== Preview addition 5: Project cards — each with its own shaded colour =====
+   Every project card carries a different outer shade: a tinted border and
+   a soft glow around the card in its own accent colour (blue, violet,
+   amber, teal). The number and title underline pick up the same colour,
+   and hovering deepens that card's own glow. */
+.projects .proj{--proj-accent:var(--sky);border-color:color-mix(in srgb,var(--proj-accent) 45%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--proj-accent) 35%,transparent),0 18px 40px -18px color-mix(in srgb,var(--proj-accent) 55%,transparent),0 0 26px -6px color-mix(in srgb,var(--proj-accent) 40%,transparent)}
+.projects .proj:nth-child(1){--proj-accent:#38bdf8}
+.projects .proj:nth-child(2){--proj-accent:#a78bfa}
+.projects .proj:nth-child(3){--proj-accent:#fbbf24}
+.projects .proj:nth-child(4){--proj-accent:#2dd4bf}
+.projects .proj .num{color:var(--proj-accent)}
+.projects .proj:hover{border-color:var(--proj-accent)}
+.projects .proj--linked:hover,.projects .proj--linked:has(.card-link:focus-visible){border-color:var(--proj-accent);box-shadow:0 0 0 1px var(--proj-accent),0 24px 46px -18px color-mix(in srgb,var(--proj-accent) 65%,transparent),0 0 38px -4px color-mix(in srgb,var(--proj-accent) 55%,transparent)}
+.projects .proj--linked:hover h3{text-decoration-color:var(--proj-accent)}
+.projects .proj--linked:has(.card-link:focus-visible){outline-color:var(--proj-accent)}
+@media (prefers-reduced-motion:reduce){.stats-row .stat,.stat .ic{transition:none}}
+
+/* ===== Preview addition 6: Certificate cards — every one a different shaded colour =====
+   All 21 certificate cards (3 featured + 18 small) carry their own outer
+   shade: a tinted border and a soft glow around the card in a colour no
+   other certificate uses. The date line picks up the same colour, and
+   hovering deepens that card's own glow. */
+.cert-card{--cert-accent:var(--sky)}
+.cert-grid .cert-card:nth-child(1){--cert-accent:#38bdf8}
+.cert-grid .cert-card:nth-child(2){--cert-accent:#fbbf24}
+.cert-grid .cert-card:nth-child(3){--cert-accent:#34d399}
+.cert-small-grid .cert-card:nth-child(1){--cert-accent:#f472b6}
+.cert-small-grid .cert-card:nth-child(2){--cert-accent:#a78bfa}
+.cert-small-grid .cert-card:nth-child(3){--cert-accent:#2dd4bf}
+.cert-small-grid .cert-card:nth-child(4){--cert-accent:#fb923c}
+.cert-small-grid .cert-card:nth-child(5){--cert-accent:#60a5fa}
+.cert-small-grid .cert-card:nth-child(6){--cert-accent:#f87171}
+.cert-small-grid .cert-card:nth-child(7){--cert-accent:#a3e635}
+.cert-small-grid .cert-card:nth-child(8){--cert-accent:#22d3ee}
+.cert-small-grid .cert-card:nth-child(9){--cert-accent:#e879f9}
+.cert-small-grid .cert-card:nth-child(10){--cert-accent:#facc15}
+.cert-small-grid .cert-card:nth-child(11){--cert-accent:#818cf8}
+.cert-small-grid .cert-card:nth-child(12){--cert-accent:#fb7185}
+.cert-small-grid .cert-card:nth-child(13){--cert-accent:#4ade80}
+.cert-small-grid .cert-card:nth-child(14){--cert-accent:#c084fc}
+.cert-small-grid .cert-card:nth-child(15){--cert-accent:#f43f5e}
+.cert-small-grid .cert-card:nth-child(16){--cert-accent:#2f7df6}
+.cert-small-grid .cert-card:nth-child(17){--cert-accent:#eab308}
+.cert-small-grid .cert-card:nth-child(18){--cert-accent:#14b8a6}
+.cert-card{border-color:color-mix(in srgb,var(--cert-accent) 45%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--cert-accent) 35%,transparent),0 18px 40px -18px color-mix(in srgb,var(--cert-accent) 55%,transparent),0 0 26px -6px color-mix(in srgb,var(--cert-accent) 40%,transparent);transition:border-color .25s ease,box-shadow .25s ease}
+.cert-card .cert-date{color:var(--cert-accent)}
+.cert-card:hover{border-color:var(--cert-accent);box-shadow:0 0 0 1px var(--cert-accent),0 24px 46px -18px color-mix(in srgb,var(--cert-accent) 65%,transparent),0 0 38px -4px color-mix(in srgb,var(--cert-accent) 55%,transparent)}
+@media (prefers-reduced-motion:reduce){.cert-card{transition:none}}
 </style>
 </head>
 <body>
@@ -619,7 +697,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
   <div class="wrap stats-row" id="statsRow">
     <div class="stat reveal"><span class="ic">📁</span><b><span class="count" data-count="4">4</span></b><span>Projects &amp; practice work</span></div>
     <div class="stat reveal"><span class="ic">💼</span><b><span class="count" data-count="1">1</span></b><span>Internship completed</span></div>
-    <div class="stat reveal"><span class="ic">📜</span><b><span class="count" data-count="15">15</span></b><span>Certifications &amp; seminars</span></div>
+    <div class="stat reveal"><span class="ic">📜</span><b><span class="count" data-count="21">21</span></b><span>Certifications &amp; seminars</span></div>
     <div class="stat reveal"><span class="ic">🏆</span><b><span class="count" data-count="4">4</span></b><span>Hackathons, conference &amp; MUN</span></div>
   </div>
 </div>
@@ -637,7 +715,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
       <div class="panel reveal d1">
         <dl class="facts">
           <div style="display:contents"><dt>Degree</dt><dd>B.S. Software Engineering (2023 – Present)</dd></div>
-          <div style="display:contents"><dt>University</dt><dd>MUET SZAB Campus, Khairpur Mir's</dd></div>
+          <div style="display:contents"><dt>University</dt><dd>Mehran University of Engineering And Technology</dd></div>
           <div style="display:contents"><dt>Focus</dt><dd>Data Analytics — Python · SQL · Power BI</dd></div>
           <div style="display:contents"><dt>Internship</dt><dd>Rhombix Technologies · Remote</dd></div>
           <div style="display:contents"><dt>Languages</dt><dd>English (Professional), Urdu (Native), Sindhi (Native)</dd></div>
@@ -880,14 +958,14 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
 <!-- ================= CERTIFICATES (preview addition) ================= -->
 <section id="certificates">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="rule"></div><h2>Certificates &amp; <em>Seminars</em></h2><p>Fifteen certificates — three featured below, the rest in the gallery. Tap any certificate to view it full-size.</p></div>
+    <div class="sec-head reveal"><div class="rule"></div><h2>Certificates &amp; <em>Seminars</em></h2><p>Twenty-one certificates — three featured below, the rest in the gallery. Tap any certificate to view it full-size.</p></div>
 
     <h3 class="cert-subhead">Featured <span class="count">3</span></h3>
     <div class="cert-grid">
       <article class="cert-card cert-feat" data-cert>
         <span class="cert-badge">Featured</span>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Google Data Analytics Professional Certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-google-data-analytics.jpg" alt="Google Data Analytics Professional Certificate awarded to Yasir Hafeez" loading="lazy" />
+          <img data-cert-img src="assets/cert-google-data-analytics.jpg" alt="Google Data Analytics Professional Certificate awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>Google Data Analytics Professional Certificate</h3>
@@ -899,7 +977,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
       <article class="cert-card cert-feat" data-cert>
         <span class="cert-badge">Featured</span>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="NASA Space Apps Challenge 2026 Galactic Problem Solver certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-nasa-space-apps.jpg" alt="NASA Space Apps Challenge 2026 Galactic Problem Solver certificate awarded to Yasir Hafeez" loading="lazy" />
+          <img data-cert-img src="assets/cert-nasa-space-apps.jpg" alt="NASA Space Apps Challenge 2026 Galactic Problem Solver certificate awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>NASA Space Apps Challenge 2026 — Galactic Problem Solver</h3>
@@ -911,7 +989,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
       <article class="cert-card cert-feat" data-cert>
         <span class="cert-badge">Featured</span>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'26 participation certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-openhack26-participation.jpg" alt="OpenHack'26 Certificate of Participation — Team The Developers, awarded to Yasir Hafeez" loading="lazy" />
+          <img data-cert-img src="assets/cert-openhack26-participation.jpg" alt="OpenHack'26 Certificate of Participation — Team The Developers, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>OpenHack'26 — Participation (Team The Developers)</h3>
@@ -921,11 +999,19 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
       </article>
     </div>
 
-    <h3 class="cert-subhead more">More certificates <span class="count">12</span></h3>
+    <h3 class="cert-subhead more">More certificates <span class="count">18</span></h3>
     <div class="cert-small-grid" id="certGrid">
       <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="EF Hult Prize Mastering Ideation and Pitching certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-ef-hult-pitching.jpg" alt="EF Hult Prize Certificate of Participation — Mastering Ideation and Pitching workshop" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>EF Hult Prize — “Mastering Ideation and Pitching”</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="2026 Aspire Leaders Program certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-aspire-leaders.jpg" alt="2026 Aspire Leaders Program certificate from Aspire Institute awarded to Yasir Hafeez" loading="lazy" />
+          <img data-cert-img src="assets/cert-aspire-leaders.jpg" alt="2026 Aspire Leaders Program certificate from Aspire Institute awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>2026 Aspire Leaders Program</h3>
@@ -933,90 +1019,130 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
 
       <article class="cert-card cert-mini" data-cert>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="AR/VR seminar organizer certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-arvr-seminar.jpg" alt="Certificate for organizing the AR/VR, Digital Twin and IoT seminar, Hult Prize MUET SZAB" loading="lazy" />
+          <img data-cert-img src="assets/cert-arvr-seminar.jpg" alt="Certificate for organizing the AR/VR, Digital Twin and IoT seminar, Hult Prize MUET SZAB" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>AR/VR Seminar Organizer — “Digital Transformation in Manufacturing through AR/VR, Digital Twin, and IoT”</h3>
       </article>
 
       <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'26 Support Officer certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-openhack26-support.jpg" alt="OpenHack'26 Certificate of Recognition — Support Officer, awarded to Yasir Hafeez" loading="lazy" />
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="AI Seekho 2026 participation certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-ai-seekho.jpg" alt="AI Seekho 2026 Certificate of Participation — Google Antigravity National Hackathon, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
-        <h3>OpenHack'26 — Support Officer</h3>
-      </article>
-
-      <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'25 volunteer certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-openhack25-volunteer.jpg" alt="OpenHack'25 Certificate of Recognition — Volunteer, awarded to Yasir Hafeez" loading="lazy" />
-          <span class="zoom-hint">Tap to enlarge ⤢</span>
-        </div>
-        <h3>OpenHack'25 — Volunteer</h3>
-      </article>
-
-      <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'25 participation certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-openhack25-participation.jpg" alt="OpenHack'25 Certificate of Participation — Team Byte Boys" loading="lazy" />
-          <span class="zoom-hint">Tap to enlarge ⤢</span>
-        </div>
-        <h3>OpenHack'25 — Participation (Team Byte Boys)</h3>
-      </article>
-
-      <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="SindhuGPT ASR Initiative Data Curator certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-sindhugpt.jpg" alt="SindhuGPT Certificate of Completion — Data Curator, SindhuGPT ASR Initiative" loading="lazy" />
-          <span class="zoom-hint">Tap to enlarge ⤢</span>
-        </div>
-        <h3>SindhuGPT ASR Initiative — Data Curator</h3>
-      </article>
-
-      <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Microsoft Learn Azure Virtual Networking 101 certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-microsoft-azure.jpg" alt="Microsoft Learn Student Ambassadors certificate — Azure Virtual Networking 101" loading="lazy" />
-          <span class="zoom-hint">Tap to enlarge ⤢</span>
-        </div>
-        <h3>Azure Virtual Networking “101”</h3>
-      </article>
-
-      <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Google Prompting Essentials certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-google-prompting.jpg" alt="Google Prompting Essentials course certificate, Google via Coursera" loading="lazy" />
-          <span class="zoom-hint">Tap to enlarge ⤢</span>
-        </div>
-        <h3>Google Prompting Essentials</h3>
+        <h3>AI Seekho 2026 — Participation</h3>
       </article>
 
       <article class="cert-card cert-mini" data-cert>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Hult Prize AI and Entrepreneurship session certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-hult-ai-entrepreneurship.jpg" alt="Hult Prize certificate — attendee, AI and Entrepreneurship session at MUET SZAB" loading="lazy" />
+          <img data-cert-img src="assets/cert-hult-ai-entrepreneurship.jpg" alt="Hult Prize certificate — attendee, AI and Entrepreneurship session at MUET SZAB" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>Hult Prize — “AI and Entrepreneurship” Session</h3>
       </article>
 
       <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="EF Hult Prize Mastering Ideation and Pitching certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-ef-hult-pitching.jpg" alt="EF Hult Prize Certificate of Participation — Mastering Ideation and Pitching workshop" loading="lazy" />
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="ICEWS'25 international conference participation certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-icews25.jpg" alt="ICEWS'25 Certificate of Participation — 1st International Conference on Energy and Water Challenges" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
-        <h3>EF Hult Prize — “Mastering Ideation and Pitching”</h3>
+        <h3>ICEWS'25 International Conference — Participant</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'25 volunteer certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-openhack25-volunteer.jpg" alt="OpenHack'25 Certificate of Recognition — Volunteer, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>OpenHack'25 — Volunteer</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'26 Support Officer certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-openhack26-support.jpg" alt="OpenHack'26 Certificate of Recognition — Support Officer, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>OpenHack'26 — Support Officer</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="SindhuGPT ASR Initiative Data Curator certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-sindhugpt.jpg" alt="SindhuGPT Certificate of Completion — Data Curator, SindhuGPT ASR Initiative" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>SindhuGPT ASR Initiative — Data Curator</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Rhombix Technologies data analysis internship certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-rhombix.jpg" alt="Rhombix Technologies Certificate of Completion — Remote Internship Program in Data Analysis, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>Rhombix Technologies — Data Analysis Internship</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="MUET Model United Nations delegate certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-muet-mun.jpg" alt="MUET Model United Nations certificate — Delegate (Syria), awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>MUET Model United Nations — Delegate (Syria)</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Microsoft Learn Azure Virtual Networking 101 certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-microsoft-azure.jpg" alt="Microsoft Learn Student Ambassadors certificate — Azure Virtual Networking 101" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>Azure Virtual Networking “101”</h3>
       </article>
 
       <article class="cert-card cert-mini" data-cert>
         <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="InnoVista Startup League event organizer certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-innovista.jpg" alt="InnoVista Certificate of Appreciation — Event Organizer, Startup League OnCampus Round" loading="lazy" />
+          <img data-cert-img src="assets/cert-innovista.jpg" alt="InnoVista Certificate of Appreciation — Event Organizer, Startup League OnCampus Round" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
         <h3>InnoVista Startup League — Event Organizer</h3>
       </article>
 
       <article class="cert-card cert-mini" data-cert>
-        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="ICEWS'25 international conference participation certificate — tap to enlarge">
-          <img data-cert-img src="assets/cert-icews25.jpg" alt="ICEWS'25 Certificate of Participation — 1st International Conference on Energy and Water Challenges" loading="lazy" />
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Hult Prize 2026 core team member certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-hult-core-team.jpg" alt="Hult Prize certificate — Core Team Member of Hult Prize 2026 at MUET SZAB Campus, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
           <span class="zoom-hint">Tap to enlarge ⤢</span>
         </div>
-        <h3>ICEWS'25 International Conference — Participant</h3>
+        <h3>Hult Prize 2026 — Core Team Member</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="OpenHack'25 participation certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-openhack25-participation.jpg" alt="OpenHack'25 Certificate of Participation — Team Byte Boys" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>OpenHack'25 — Participation (Team Byte Boys)</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="DataCamp Introduction to Python certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-microsoft-python.jpg" alt="DataCamp Certificate of Completion — Introduction to Python, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>DataCamp — Introduction to Python</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Google Prompting Essentials certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-google-prompting.jpg" alt="Google Prompting Essentials course certificate, Google via Coursera" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>Google Prompting Essentials</h3>
+      </article>
+
+      <article class="cert-card cert-mini" data-cert>
+        <div class="cert-slot filled has-img" data-slot tabindex="0" role="button" aria-label="Data Lab Workshop Marketing Lead certificate — tap to enlarge">
+          <img data-cert-img src="assets/cert-datalab-gdg.jpg" alt="Certificate of Organization — Marketing Lead for the Data Lab Workshop, GDG On Campus MUET Khairpur, awarded to Yasir Hafeez" loading="eager" fetchpriority="high" />
+          <span class="zoom-hint">Tap to enlarge ⤢</span>
+        </div>
+        <h3>Data Lab Workshop — Marketing Lead (GDG On Campus)</h3>
       </article>
     </div>
   </div>
