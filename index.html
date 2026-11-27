@@ -494,6 +494,18 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
 .cv-frame.zoomed .cv-page{width:200%;max-width:none;cursor:zoom-out}
 .cv-note{max-width:1000px;width:100%;margin:10px auto 0;color:var(--muted);font-size:.85rem;text-align:center}
 @media (max-width:640px){.cv-viewer{padding:10px}.cv-bar h3{width:100%;margin-right:0}}
+
+/* ===== Community & Leadership ===== */
+.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.community-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--sky);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.community-card:nth-child(2){border-top-color:var(--teal)}
+.community-card:nth-child(3){border-top-color:var(--green)}
+.community-card:nth-child(4){border-top-color:var(--amber)}
+.community-card:nth-child(5){border-top-color:var(--violet)}
+.community-card h3{font-size:1.08rem;line-height:1.35}
+.community-card h3 .org{display:block;color:var(--muted);font-family:"Manrope",sans-serif;font-weight:600;font-size:.95rem;margin-top:6px;line-height:1.45}
+@media (max-width:960px){.community-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.community-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -803,6 +815,30 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
         <div class="step-card"><span class="n">4</span><b>Portfolio Projects</b><p>Real datasets, documented workflows</p></div>
         <div class="step-card"><span class="n">5</span><b>Career Preparation</b><p>Junior Data Analyst opportunities</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY & LEADERSHIP ================= -->
+<section id="community">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="rule"></div><h2>Community &amp; <em>Leadership</em></h2></div>
+    <div class="community-grid">
+      <article class="community-card reveal">
+        <h3>Marketing Lead — <span class="org">Google Developer Groups at Campus</span></h3>
+      </article>
+      <article class="community-card reveal d1">
+        <h3>Organizer — <span class="org">Hult Prize Society</span></h3>
+      </article>
+      <article class="community-card reveal d2">
+        <h3>Event Organizer — <span class="org">InnoVista Society</span></h3>
+      </article>
+      <article class="community-card reveal">
+        <h3>Support Officer — <span class="org">OpenHack'26 (Hackathon)</span></h3>
+      </article>
+      <article class="community-card reveal d1">
+        <h3>Volunteer — <span class="org">OpenHack'25 (Hackathon)</span></h3>
+      </article>
     </div>
   </div>
 </section>
