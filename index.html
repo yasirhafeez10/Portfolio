@@ -90,6 +90,10 @@ nav.main a.active::after{transform:scaleX(1)}
 .orb-c{width:200px;height:200px;background:#0d9488;top:36%;left:44%;opacity:.32;animation:float 16s ease-in-out infinite alternate}
 @keyframes float{from{transform:translate(0,0)}to{transform:translate(46px,30px)}}
 .hero-in{position:relative}
+.hero-top{display:flex;gap:30px;align-items:center}
+.hero-text{flex:1;min-width:0}
+.profile-photo{width:320px;height:320px;border-radius:50%;object-fit:cover;flex:none;border:3px solid rgba(56,189,248,.55);box-shadow:0 0 0 8px rgba(56,189,248,.12),0 24px 50px -16px rgba(0,0,0,.7)}
+@media (max-width:640px){.hero-top{flex-direction:column;gap:26px}.profile-photo{width:190px;height:190px;align-self:center;order:-1}}
 .badge{display:inline-flex;align-items:center;gap:9px;font-family:"Fira Code",monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;color:var(--green);background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.35);padding:8px 14px;border-radius:999px}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
@@ -531,10 +535,12 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="orb orb-a" aria-hidden="true"></div><div class="orb orb-b" aria-hidden="true"></div><div class="orb orb-c" aria-hidden="true"></div>
   <div class="wrap hero-in">
+    <div class="hero-top">
+    <div class="hero-text">
     <span class="badge"><i aria-hidden="true"></i>AVAILABLE FOR PROJECTS</span>
     <p class="hello mono">// hello, world — welcome to my portfolio</p>
     <h1>Yasir Hafeez</h1>
-    <p class="hero-sub">Software Engineering Student <span class="sep">·</span> MUET SZAB Campus, Khairpur Mir's</p>
+    <p class="hero-sub">Software Engineering Student <span class="sep">·</span> Mehran University Of Engineering and Technology</p>
     <p class="typing"><span id="rotator">Software Engineering Student</span><span class="caret" aria-hidden="true"></span></p>
     <p class="lede">Final-year Software Engineering student and aspiring Data Analyst with hands-on skills in Python, SQL and Excel — experienced in data cleaning, reporting and visualisation through a data analysis internship and academic projects.</p>
     <div class="hero-cta">
@@ -546,6 +552,9 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
         <a class="li" href="https://www.linkedin.com/in/yasir-hafeez-6170b72b2" target="_blank" rel="noopener" aria-label="Yasir Hafeez on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24V8.16zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.1c0-1.7-.03-3.88-2.37-3.88-2.37 0-2.73 1.85-2.73 3.76V23H8.34V8.16z"/></svg></a>
         <a class="kg" href="https://www.kaggle.com/yasirhafeez" target="_blank" rel="noopener" aria-label="Yasir Hafeez on Kaggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 3.9v6.18L13.06 3.9h3.34L10.6 10.5l6.1 6.6h-3.3l-5.99-6.4v6.4H4.27V3.9H7.4zm12.53 13.68c-2.06 1.7-4.6 2.6-7.42 2.6-2.5 0-4.63-.66-6.14-1.85l1.4-1.6c1.16.85 2.79 1.32 4.6 1.32 2.13 0 4.05-.62 5.62-1.8l1.94 1.33z"/></svg></a>
       </span>
+    </div>
+    </div>
+    <img class="profile-photo" src="assets/profile-photo.png" alt="Yasir Hafeez" width="320" height="320" />
     </div>
 
     <div class="hero-panels">
