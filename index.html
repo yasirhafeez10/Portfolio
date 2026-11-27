@@ -100,9 +100,13 @@ nav.main a.active::after{transform:scaleX(1)}
 .hello{font-family:"Fira Code",monospace;color:var(--sky);font-size:.95rem;margin:24px 0 8px}
 .hero h1{font-size:clamp(44px,7.5vw,76px);font-weight:800;letter-spacing:-.015em;background:linear-gradient(90deg,#7dd3fc,#38bdf8,#2dd4bf,#a78bfa,#7dd3fc);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slidegrad 7s linear infinite}
 @keyframes slidegrad{from{background-position:0% 0}to{background-position:220% 0}}
-.hero-sub{font-family:"Outfit";font-size:clamp(16px,2.4vw,21px);margin:14px 0 4px;font-weight:600}
+.hero-sub{font-family:"Outfit";font-size:clamp(16px,2.4vw,21px);margin:14px 0 4px;font-weight:600;min-height:1.6em}
 .hero-sub .sep{color:var(--teal)}
-.typing{font-family:"Fira Code",monospace;font-weight:600;font-size:clamp(15px,2.4vw,20px);color:#facc15;min-height:1.7em;margin:10px 0 4px}
+/* The role line types and changes again and again, like the animated
+   heading on Yasir's GitHub profile README: bold yellow monospace that
+   types a line, pauses, deletes it and types the next one. */
+.hero-sub .rotator{font-family:"Fira Code",monospace;font-weight:600;color:#facc15}
+.hero-sub .uni{display:block;margin-top:2px}
 .caret{display:inline-block;width:9px;height:1.05em;background:#facc15;vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .lede{color:var(--muted);max-width:640px;font-size:1.05rem;margin:14px 0 26px}
@@ -630,8 +634,7 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
     <span class="badge"><i aria-hidden="true"></i>AVAILABLE FOR PROJECTS</span>
     <p class="hello mono">// hello, world — welcome to my portfolio</p>
     <h1>Yasir Hafeez</h1>
-    <p class="hero-sub">Software Engineering Student <span class="sep">·</span> Mehran University Of Engineering and Technology</p>
-    <p class="typing"><span id="rotator">Software Engineering Student</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="hero-sub"><span class="rotator" id="rotator">Software Engineering Student</span><span class="caret" aria-hidden="true"></span><span class="uni">Mehran University Of Engineering and Technology</span></p>
     <p class="lede">Final-year Software Engineering student and aspiring Data Analyst with hands-on skills in Python, SQL and Excel — experienced in data cleaning, reporting and visualisation through a data analysis internship and academic projects.</p>
     <div class="hero-cta">
       <a class="btn btn-primary magnetic" href="#projects">View my projects
@@ -1297,22 +1300,28 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
   /* ---------- typing effect (exact lines from the first portfolio) ---------- */
   var lines = ["Software Engineering Student","Data Analytics Enthusiast","Python | SQL | Excel Explorer","Building Data-Driven Solutions","Turning Data Into Insights"];
   var el = document.getElementById("rotator");
-  if(!reduce){
-    var li = 0, ci = lines[0].length, deleting = false;
+  if(el && !reduce){
+    /* The first line is already shown in full in the HTML, so the cycle
+       must start in deleting mode. Starting in typing mode pushed the
+       counter past the line length, the "finished typing" check never
+       matched, and the line never changed. */
+    var li = 0, ci = lines[0].length, deleting = true;
     function tick(){
       var current = lines[li];
       if(!deleting){
-        ci++; el.textContent = current.slice(0, ci);
-        if(ci === current.length){ deleting = true; return setTimeout(tick, 1900); }
+        ci++; if(ci > current.length) ci = current.length;
+        el.textContent = current.slice(0, ci);
+        if(ci >= current.length){ deleting = true; return setTimeout(tick, 1900); }
         return setTimeout(tick, 55);
       } else {
-        ci--; el.textContent = current.slice(0, ci);
+        ci--; if(ci < 0) ci = 0;
+        el.textContent = current.slice(0, ci);
         if(ci === 0){ deleting = false; li = (li + 1) % lines.length; return setTimeout(tick, 350); }
         return setTimeout(tick, 28);
       }
     }
     setTimeout(tick, 1900);
-  } else {
+  } else if(el) {
     var n = 0;
     setInterval(function(){ n = (n + 1) % lines.length; el.textContent = lines[n]; }, 3200);
   }
