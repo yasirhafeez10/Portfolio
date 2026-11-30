@@ -287,6 +287,10 @@ nav.main a.active::after{transform:scaleX(1)}
 .list-card ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
 .list-card li{font-size:.94rem;color:var(--muted);padding-left:16px;position:relative}
 .list-card li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.list-card li:nth-child(4n+1)::before{background:var(--teal);box-shadow:0 0 8px color-mix(in srgb,var(--teal) 65%,transparent)}
+.list-card li:nth-child(4n+2)::before{background:var(--sky);box-shadow:0 0 8px color-mix(in srgb,var(--sky) 65%,transparent)}
+.list-card li:nth-child(4n+3)::before{background:var(--amber);box-shadow:0 0 8px color-mix(in srgb,var(--amber) 65%,transparent)}
+.list-card li:nth-child(4n+4)::before{background:#f472b6;box-shadow:0 0 8px color-mix(in srgb,#f472b6 65%,transparent)}
 .list-card li b{display:block;color:var(--text);font-size:.95rem}
 .roadmap-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-top:20px;box-shadow:var(--shadow)}
 .roadmap-box h3{font-size:1.2rem}
@@ -588,6 +592,77 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
 .cert-card .cert-date{color:var(--cert-accent)}
 .cert-card:hover{border-color:var(--cert-accent);box-shadow:0 0 0 1px var(--cert-accent),0 24px 46px -18px color-mix(in srgb,var(--cert-accent) 65%,transparent),0 0 38px -4px color-mix(in srgb,var(--cert-accent) 55%,transparent)}
 @media (prefers-reduced-motion:reduce){.cert-card{transition:none}}
+
+/* ===== Full-restore preview: skills real logos, one row per line ===== */
+.skill-grid{grid-template-columns:1fr}
+.skill .sic-logo{background:#fff;border:1px solid rgba(255,255,255,.25)}
+.skill .sic-logo img{width:28px;height:28px;display:block}
+.skill .sic-logo svg{display:block}
+
+/* ===== Full-restore preview: LIVE DATA chart (added, journey panel kept) ===== */
+.live-chart{background:rgba(13,21,38,.72);border:1px solid #22355a;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;margin-top:18px}
+.live-chart-head{font-family:"Fira Code",monospace;font-size:12px;letter-spacing:.18em;color:#8fa8c9;display:flex;align-items:center;gap:8px}
+.live-chart-head small{letter-spacing:0;color:#5f779e}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#34d399;animation:pulse 1.6s infinite}
+.bars{height:150px;flex:none;display:flex;align-items:flex-end;gap:10px;margin-top:18px;border-bottom:2px solid #22355a}
+.bars span{flex:1 1 0;height:var(--h);min-height:12px;background-color:var(--c);background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(0,0,0,.16));border-radius:7px 7px 0 0;transform-origin:bottom;animation:barDance 1.8s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes barDance{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.bars-x{display:flex;gap:10px;margin-top:8px}
+.bars-x span{flex:1;text-align:center;font-size:11px;color:#5f779e;font-family:"Fira Code",monospace}
+@media (prefers-reduced-motion:reduce){.bars span{animation:none}}
+
+/* ===== Full-restore preview: zigzag side colours on skill rows ===== */
+.skill-grid .skill{position:relative;overflow:hidden}
+.skill-grid .skill:nth-child(4n+1){--sc:#38bdf8}
+.skill-grid .skill:nth-child(4n+2){--sc:#f472b6}
+.skill-grid .skill:nth-child(4n+3){--sc:#fbbf24}
+.skill-grid .skill:nth-child(4n){--sc:#2dd4bf}
+.skill-grid .skill:nth-child(odd){padding-left:20px}
+.skill-grid .skill:nth-child(even){padding-right:20px}
+.skill-grid .skill:nth-child(odd)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sc);border-radius:0 3px 3px 0}
+.skill-grid .skill:nth-child(even)::after{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:var(--sc);border-radius:3px 0 0 3px}
+.skill-grid .skill:hover{border-color:var(--sc)}
+
+/* ===== Preview addition: Achievements items — each with its own sided square colour =====
+   Every achievement row is now its own small panel carrying a solid
+   colour bar down its left side — the same side-accent treatment as the
+   Experience/Community cards — cycling teal / sky / amber / pink so each
+   item's bar matches its dot. The colourful dots and the Achievements
+   heading are unchanged, and no other section is touched. */
+.ach-card li{--ach-accent:var(--teal);background:var(--surface2);border:1px solid color-mix(in srgb,var(--ach-accent) 40%,transparent);border-radius:12px;padding:12px 14px 12px 30px;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+.ach-card li:nth-child(4n+1){--ach-accent:var(--teal)}
+.ach-card li:nth-child(4n+2){--ach-accent:var(--sky)}
+.ach-card li:nth-child(4n+3){--ach-accent:var(--amber)}
+.ach-card li:nth-child(4n+4){--ach-accent:#f472b6}
+.ach-card li::before{left:14px}
+.ach-card li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ach-accent)}
+.ach-card li:hover{border-color:var(--ach-accent);box-shadow:0 0 0 1px var(--ach-accent),0 0 20px -6px color-mix(in srgb,var(--ach-accent) 55%,transparent)}
+@media (prefers-reduced-motion:reduce){.ach-card li{transition:none}}
+
+/* ===== Preview addition: Journey panel — colourful snake line around the outside =====
+   One bright gradient segment travels continuously around the OUTSIDE
+   border of the Journey of Data panel, looping like a snake following
+   the panel's rounded perimeter. Colours cycle through the same palette
+   as the journey circles (teal / sky / amber / pink / violet). Only the
+   panel's outer border line is added — circles, chips, readout text and
+   every other section stay exactly as they were. */
+@property --journey-snake-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.journey-panel{position:relative}
+.journey-panel::before{content:"";position:absolute;inset:-2px;border-radius:16px;padding:2.5px;background:conic-gradient(from var(--journey-snake-angle),transparent 0deg,transparent 225deg,#2dd4bf 258deg,#38bdf8 288deg,#fbbf24 318deg,#f472b6 342deg,#a78bfa 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:journeySnakeMove 3.6s linear infinite;pointer-events:none;z-index:3;filter:drop-shadow(0 0 6px rgba(56,189,248,.55))}
+@keyframes journeySnakeMove{to{--journey-snake-angle:360deg}}
+@media (prefers-reduced-motion:reduce){.journey-panel::before{animation:none}}
+
+/* ===== Preview addition: Terminal panel — same colourful snake line =====
+   The identical travelling gradient segment now loops around the OUTSIDE
+   border of the hero terminal panel too (same palette, speed and glow as
+   the Journey panel snake). Only the outer border line is added — the
+   terminal bar, dots, title and the three command lines stay untouched. */
+@property --terminal-snake-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.terminal{position:relative}
+.terminal::before{content:"";position:absolute;inset:-2px;border-radius:16px;padding:2.5px;background:conic-gradient(from var(--terminal-snake-angle),transparent 0deg,transparent 225deg,#2dd4bf 258deg,#38bdf8 288deg,#fbbf24 318deg,#f472b6 342deg,#a78bfa 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:terminalSnakeMove 3.6s linear infinite;pointer-events:none;z-index:3;filter:drop-shadow(0 0 6px rgba(56,189,248,.55))}
+@keyframes terminalSnakeMove{to{--terminal-snake-angle:360deg}}
+@media (prefers-reduced-motion:reduce){.terminal::before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -692,6 +767,14 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
         </div>
       </div>
     </div>
+
+    <div class="live-chart" aria-label="Animated sample bar chart">
+      <div class="live-chart-head"><span class="live-dot"></span> LIVE DATA <small>sample chart</small></div>
+      <div class="bars">
+        <span style="--h:45%;--c:#38bdf8;--d:0s"></span><span style="--h:70%;--c:#2dd4bf;--d:.15s"></span><span style="--h:55%;--c:#a78bfa;--d:.3s"></span><span style="--h:85%;--c:#fbbf24;--d:.45s"></span><span style="--h:65%;--c:#34d399;--d:.6s"></span><span style="--h:95%;--c:#38bdf8;--d:.75s"></span><span style="--h:75%;--c:#f472b6;--d:.9s"></span>
+      </div>
+      <div class="bars-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </div>
   </div>
 </div>
 
@@ -742,35 +825,35 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
       <div class="sgroup reveal spotlight">
         <h3><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span>Programming &amp; Data Analysis</h3>
         <div class="skill-grid">
-          <div class="skill"><span class="sic c-blue">Py</span><span><b>Python</b><small>Developing skills</small></span></div>
-          <div class="skill"><span class="sic c-teal">pd</span><span><b>pandas</b><small>Data cleaning &amp; EDA</small></span></div>
-          <div class="skill"><span class="sic c-sky">np</span><span><b>NumPy</b><small>Numerical work</small></span></div>
-          <div class="skill"><span class="sic c-green">Colab</span><span><b>Google Colab</b><small>Notebooks</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#EAF2FB;border-color:#3776AB"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python official logo" width="28" height="28" loading="lazy" /></span><span><b>Python</b><small>Developing skills</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#F3EAF7;border-color:#150458"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="pandas official logo" width="28" height="28" loading="lazy" /></span><span><b>pandas</b><small>Data cleaning &amp; EDA</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#EAF4FA;border-color:#013243"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="NumPy official logo" width="28" height="28" loading="lazy" /></span><span><b>NumPy</b><small>Numerical work</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#FEF6E0;border-color:#F9AB00"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecolab/googlecolab-original.svg" alt="Google Colab official logo" width="28" height="28" loading="lazy" /></span><span><b>Google Colab</b><small>Notebooks</small></span></div>
         </div>
       </div>
       <div class="sgroup reveal d1 spotlight">
         <h3><span class="ic c-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>Databases</h3>
         <div class="skill-grid">
-          <div class="skill"><span class="sic c-sky">SQL</span><span><b>SQL</b><small>Basic queries &amp; joins</small></span></div>
-          <div class="skill"><span class="sic c-blue">My</span><span><b>MySQL</b><small>Database analysis</small></span></div>
+          <div class="skill"><span class="sic sic-logo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="SQL database icon"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span><b>SQL</b><small>Basic queries &amp; joins</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#EAF3F8;border-color:#4479A1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL official logo" width="28" height="28" loading="lazy" /></span><span><b>MySQL</b><small>Database analysis</small></span></div>
         </div>
       </div>
       <div class="sgroup reveal spotlight">
         <h3><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></span>BI, Visualisation &amp; Spreadsheets</h3>
         <div class="skill-grid">
-          <div class="skill"><span class="sic c-amber">BI</span><span><b>Power BI</b><small>Currently learning</small></span></div>
-          <div class="skill"><span class="sic c-teal">PQ</span><span><b>Power Query</b><small>Practising cleaning</small></span></div>
-          <div class="skill"><span class="sic c-sky">Tab</span><span><b>Tableau</b><small>Visualisation</small></span></div>
-          <div class="skill"><span class="sic c-green">Xl</span><span><b>Excel</b><small>PivotTables · Power Query</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#FEF9E0;border-color:#F2C811"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Microsoft Power BI official logo" width="28" height="28" loading="lazy" /></span><span><b>Power BI</b><small>Currently learning</small></span></div>
+          <div class="skill"><span class="sic sic-logo"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Power Query icon"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M8 5v14M16 5v14"/></svg></span><span><b>Power Query</b><small>Practising cleaning</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#FFF3E8;border-color:#E97627"><img src="https://cdn.simpleicons.org/tableau/E97627" alt="Tableau official logo" width="28" height="28" loading="lazy" /></span><span><b>Tableau</b><small>Visualisation</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#E6F2EB;border-color:#217346"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Microsoft_Office_Excel_%282019%E2%80%932025%29.svg" alt="Microsoft Excel official logo" width="28" height="28" loading="lazy" /></span><span><b>Excel</b><small>PivotTables · Power Query</small></span></div>
         </div>
       </div>
       <div class="sgroup reveal d1 spotlight">
         <h3><span class="ic c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>Tools &amp; Soft Skills</h3>
         <div class="skill-grid">
-          <div class="skill"><span class="sic c-blue">Git</span><span><b>Git &amp; GitHub</b><small>Version control</small></span></div>
-          <div class="skill"><span class="sic c-teal">VS</span><span><b>VS Code</b><small>Editor</small></span></div>
-          <div class="skill"><span class="sic c-green">Kg</span><span><b>Kaggle</b><small>Datasets &amp; practice</small></span></div>
-          <div class="skill"><span class="sic c-amber">✦</span><span><b>Teamwork</b><small>Analytical thinking · Communication</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#F0F0F0;border-color:#181717"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub official logo" width="28" height="28" loading="lazy" /></span><span><b>Git &amp; GitHub</b><small>Version control</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#E6F3FB;border-color:#007ACC"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="Visual Studio Code official logo" width="28" height="28" loading="lazy" /></span><span><b>VS Code</b><small>Editor</small></span></div>
+          <div class="skill"><span class="sic sic-logo" style="background:#E6F8FF;border-color:#20BEFF"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kaggle/kaggle-original.svg" alt="Kaggle official logo" width="28" height="28" loading="lazy" /></span><span><b>Kaggle</b><small>Datasets &amp; practice</small></span></div>
+          <div class="skill"><span class="sic sic-logo"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fbbf24" aria-label="Teamwork icon"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><span><b>Teamwork</b><small>Analytical thinking · Communication</small></span></div>
         </div>
       </div>
     </div>
@@ -875,11 +958,11 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
     </div>
 
     <div class="two-col">
-      <div class="list-card reveal d1">
+      <div class="list-card ach-card reveal d1">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>Achievements</h3>
         <ul>
-          <li><b>OpenHack'26 — Team Lead</b>September 2026 · MUET SZAB Campus, Khairpur.</li>
-          <li><b>OpenHack'25 — Participant</b>October 2025 · 24-hour hybrid hackathon.</li>
+          <li><b>OpenHack'26 — Project Team Lead</b>September 2026 · MUET SZAB Campus, Khairpur.</li>
+          <li><b>OpenHack'25 — Hackathon Participant</b>October 2025 · 24-hour hybrid hackathon.</li>
           <li><b>1st International Conference — Participant</b>April 2025 · MUET SZAB Campus.</li>
           <li><b>MUET Model United Nations — Delegate (Syria)</b>Represented the Syrian Arab Republic in committee sessions.</li>
         </ul>
@@ -1583,14 +1666,14 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
 <div class="cv-viewer" id="cvViewer" role="dialog" aria-modal="true" aria-label="Yasir Hafeez CV viewer">
   <div class="cv-bar">
     <h3>Yasir Hafeez — CV</h3>
-    <a class="btn btn-ghost" href="assets/Yasir-Hafeez-CV.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
-    <a class="btn btn-primary" href="assets/Yasir-Hafeez-CV.pdf" download="Yasir-Hafeez-CV.pdf">Download PDF</a>
+    <button class="btn btn-ghost" id="cvOpenPdf" type="button">Open PDF ↗</button>
+    <button class="btn btn-primary" id="cvDownload" type="button">Download PDF</button>
     <button class="cv-close" id="cvClose" type="button" aria-label="Close CV viewer">×</button>
   </div>
   <div class="cv-frame" id="cvFrame">
     <img class="cv-page" id="cvPage" src="assets/Yasir-Hafeez-CV.jpg" alt="Yasir Hafeez — CV (full page)" width="1654" height="2339">
   </div>
-  <p class="cv-note">Tap the CV to zoom in. For the PDF file itself, use “Open in new tab” or “Download PDF”.</p>
+  <p class="cv-note" id="cvNote">Tap the CV to zoom in. “Open PDF” shows the PDF file; “Download PDF” saves it to your device.</p>
 </div>
 <script>
 (function(){
@@ -1612,10 +1695,48 @@ footer{padding:34px 0 44px;color:var(--muted);font-size:.87rem;border-top:1px so
   function closeCv(){
     viewer.classList.remove('open');
     document.body.classList.remove('locked');
+    var n = document.getElementById('cvNote');
+    if (n && typeof defaultNote === 'string') n.textContent = defaultNote;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   document.querySelectorAll('[data-cv-open]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); openCv(); });
+  });
+  /* Open / download the PDF file itself. A plain download link and a
+     target="_blank" link are both silently blocked inside some in-app
+     previews, which made these buttons look dead. So: Open tries a new
+     tab and falls back to showing the PDF in this tab; Download fetches
+     the file and saves it as a blob, falling back to opening the PDF. */
+  var PDF_URL = 'assets/Yasir-Hafeez-CV.pdf';
+  function goPdf(){ var a = document.createElement('a'); a.href = PDF_URL; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+  var note = document.getElementById('cvNote');
+  var defaultNote = note.textContent;
+  document.getElementById('cvOpenPdf').addEventListener('click', function(){
+    var w = null;
+    try { w = window.open(PDF_URL, '_blank'); } catch(e){ w = null; }
+    if (!w){ note.textContent = 'Opening the PDF here — use your browser’s back button to return.'; goPdf(); }
+  });
+  var dlBtn = document.getElementById('cvDownload');
+  dlBtn.addEventListener('click', function(){
+    if (dlBtn.disabled) return;
+    var label = dlBtn.textContent;
+    dlBtn.disabled = true; dlBtn.textContent = 'Preparing…';
+    function restore(msg){ dlBtn.disabled = false; dlBtn.textContent = label; if (msg) note.textContent = msg; }
+    function saveBlob(blob){
+      try {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'Yasir-Hafeez-CV.pdf';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        restore('Download started — check your device’s downloads. If nothing saved, tap “Open PDF” and save it from there.');
+      } catch(e){ restore(); goPdf(); }
+    }
+    if (window.fetch && window.URL && URL.createObjectURL){
+      fetch(PDF_URL).then(function(r){ if (!r.ok) throw new Error('bad'); return r.blob(); }).then(saveBlob).catch(function(){ restore(); goPdf(); });
+    } else {
+      restore(); goPdf();
+    }
   });
   closeBtn.addEventListener('click', closeCv);
   viewer.addEventListener('click', function(e){ if (e.target === viewer) closeCv(); });
